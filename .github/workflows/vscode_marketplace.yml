@@ -82,7 +82,7 @@ jobs:
 
       - name: Install dependencies (extension)
         working-directory: extension
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Package VSIX
         working-directory: extension

@@ -15,6 +15,13 @@ entries when available. Release-only keys may have no main seed and therefore bu
 CI job reports compressed repository cache inventory, including other refs, before choosing size
 budgets. Its snapshot may precede post-job uploads; compare later runs before claiming savings.
 
+The extension's `@types/vscode` API major/minor must not exceed the minimum declared in
+`engines.vscode`. Advance both manifest and lockfile metadata together when adopting a newer API
+baseline. Use a `~` range for the types to admit DefinitelyTyped patch fixes without drifting to
+a newer API minor. CI checks the declared range and installed version against the engine, and
+checks both against the lockfile. Typing patch numbers do not raise the minimum editor version.
+Extension CI and Marketplace packaging use `npm ci` to preserve the committed dependency tree.
+
 Only superseded PR runs are cancelled. Main's integration record completes, and every existing
 Rust, WASM, extension/runtime/package, wrapper, schema, docs, version, and release-site job remains
 in the final required gate. Cargo's release smoke build writes HTML timing reports, retained for

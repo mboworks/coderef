@@ -24,12 +24,12 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.13'
-      - run: python3 -m unittest discover -s tools -p release_site_test.py
-      - run: python3 -m unittest discover -s tools -p release_notes_test.py
-      - run: python3 -m unittest discover -s tools -p "*_test.py"
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
+      - run: python3 -m unittest discover -s tools -p release_site_test.py
+      - run: python3 -m unittest discover -s tools -p release_notes_test.py
+      - run: python3 -m unittest discover -s tools -p "*_test.py"
       - name: Test retained coverage in Chromium
         working-directory: tools/coverage_web
         run: |
@@ -409,7 +409,7 @@ jobs:
 
       - name: Install dependencies (extension)
         working-directory: extension
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: test_vscode_types_version_supported_by_engine
         working-directory: extension
@@ -418,12 +418,23 @@ jobs:
           const assert = require('node:assert/strict');
           const pkg = require('./package.json');
           const lock = require('./package-lock.json');
+          const installed = require('@types/vscode/package.json').version;
           assert.equal(lock.packages[''].engines.vscode, pkg.engines.vscode, 'VS Code engine must match the lockfile');
-          const version = value => value.replace(/^[~^]/, '').split('.').map(Number);
-          const engine = version(pkg.engines.vscode);
-          const types = version(pkg.devDependencies['@types/vscode']);
-          const difference = types.map((part, i) => part - engine[i]).find(part => part !== 0) || 0;
-          assert.ok(difference <= 0, '@types/vscode must not exceed engines.vscode');
+          assert.equal(lock.packages[''].devDependencies['@types/vscode'], pkg.devDependencies['@types/vscode'], 'VS Code types range must match the lockfile');
+          assert.equal(installed, lock.packages['node_modules/@types/vscode'].version, 'Installed VS Code types must match the lockfile');
+          const apiVersion = value => {
+            // Compare API major/minor only: DefinitelyTyped patch releases
+            // do not require a newer editor, matching vsce's validation.
+            const match = /^(?:[~^]|>=)?(\d+)\.(\d+)\.\d+(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$/.exec(value);
+            assert.ok(match, `Unsupported VS Code version: ${value}`);
+            return match.slice(1).map(Number);
+          };
+          const [engineMajor, engineMinor] = apiVersion(pkg.engines.vscode);
+          for (const types of [pkg.devDependencies['@types/vscode'], installed]) {
+            const [major, minor] = apiVersion(types);
+            assert.ok(major < engineMajor || (major === engineMajor && minor <= engineMinor),
+              `@types/vscode ${types} must not exceed engines.vscode ${pkg.engines.vscode} API; update the engine and lockfile together or use compatible types`);
+          }
           JS
 
       - name: tsc --noEmit

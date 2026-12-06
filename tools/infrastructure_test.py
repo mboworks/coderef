@@ -50,6 +50,75 @@ class InfrastructureTest(unittest.TestCase):
         self.assertIn("        run: |\n", body, "Shell continuations require a YAML literal block")
         return textwrap.dedent(body.split("        run: |\n", 1)[1])
 
+    def vscode_version_check(self, engine, declared, locked, *, installed=None,
+                             lock_engine=None, lock_declared=None):
+        script = self.workflow_script("ci", "test_vscode_types_version_supported_by_engine")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            package = {"engines": {"vscode": engine},
+                       "devDependencies": {"@types/vscode": declared}}
+            lock = {"packages": {
+                "": {"engines": {"vscode": lock_engine or engine},
+                     "devDependencies": {"@types/vscode": lock_declared or declared}},
+                "node_modules/@types/vscode": {"version": locked},
+            }}
+            (root / "package.json").write_text(json.dumps(package))
+            (root / "package-lock.json").write_text(json.dumps(lock))
+            types = root / "node_modules/@types/vscode"
+            types.mkdir(parents=True)
+            (types / "package.json").write_text(json.dumps({"version": installed or locked}))
+            return subprocess.run(["bash", "-c", script], cwd=root,
+                                  capture_output=True, text=True)
+
+    def test_vscode_types_supported_api_versions_are_accepted(self):
+        for engine, declared, locked in (
+            ("^1.146.0", "~1.146.0", "1.146.0"),
+            ("^1.146.0", "~1.146.1", "1.146.1"),
+            ("^1.146.9", "~1.146.1", "1.146.1"),
+            ("^1.146.0", "^1.145.0", "1.146.2"),
+            (">=1.146.0", "~1.146.0", "1.146.1"),
+            ("1.146.0", "1.146.1", "1.146.1"),
+            ("^2.0.0", "~1.146.0", "1.146.1"),
+        ):
+            with self.subTest(engine=engine, declared=declared, locked=locked):
+                result = self.vscode_version_check(engine, declared, locked)
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_vscode_types_newer_declared_or_resolved_api_is_rejected(self):
+        for declared, locked in (
+            ("^1.147.0", "1.147.0"),
+            ("^2.0.0", "2.0.0"),
+            ("^1.146.0", "1.147.0"),
+            ("^1.146.0", "2.0.0"),
+        ):
+            with self.subTest(declared=declared, locked=locked):
+                result = self.vscode_version_check("^1.146.0", declared, locked)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("must not exceed engines.vscode", result.stderr)
+
+    def test_vscode_types_stale_lock_or_installed_metadata_is_rejected(self):
+        for changes, message in (
+            ({"lock_engine": "^1.145.0"}, "engine must match the lockfile"),
+            ({"lock_declared": "~1.145.0"}, "types range must match the lockfile"),
+            ({"installed": "1.146.1"}, "Installed VS Code types must match the lockfile"),
+        ):
+            with self.subTest(changes=changes):
+                result = self.vscode_version_check("^1.146.0", "~1.146.0", "1.146.0", **changes)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(message, result.stderr)
+
+    def test_vscode_types_unsupported_version_syntax_is_rejected(self):
+        for engine, declared, locked in (
+            ("invalid", "~1.146.0", "1.146.0"),
+            ("^1.146.0", "invalid", "1.146.0"),
+            ("^1.146.0", "~1.146.0", "invalid"),
+            ("^1.146.0", "^1.146.0 || ^2.0.0", "1.146.0"),
+        ):
+            with self.subTest(engine=engine, declared=declared, locked=locked):
+                result = self.vscode_version_check(engine, declared, locked)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Unsupported VS Code version", result.stderr)
+
     def test_coverage_download_shell_preserves_exact_arguments(self):
         script = self.workflow_script("pages", "Download immutable coverage attempt")
         result = subprocess.run(["bash", "-c", 'gh() { printf "%s\\0" "$@"; };\n' + script],

@@ -1,5 +1,35 @@
 [
   {
+    "run_id": "48647245262",
+    "run_attempt": "1",
+    "sha": "13cc8f6ab2235854666192412c3edd8b48a18ca3",
+    "reference": "refs/heads/main",
+    "target": "main",
+    "reference_time": "2026-12-10T21:06:49Z",
+    "created_at": "2026-12-10T21:04:50Z",
+    "completed_at": "2026-12-10T21:06:49Z",
+    "head_sha": "13cc8f6ab2235854666192412c3edd8b48a18ca3",
+    "path": "runs/48647245262/1",
+    "coverage": {
+      "lines": {
+        "covered": 6516,
+        "total": 7860,
+        "percent": 82.90076335877863
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "percent": null
+      },
+      "functions": {
+        "covered": 653,
+        "total": 741,
+        "percent": 88.12415654520917
+      }
+    },
+    "visible": true
+  },
+  {
     "run_id": "48646790170",
     "run_attempt": "1",
     "sha": "6bf550c149f2e722c611db13331c4e9257e1918e",

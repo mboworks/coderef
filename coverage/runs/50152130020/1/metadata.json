@@ -1,0 +1,11 @@
+{
+  "run_id": "50152130020",
+  "run_attempt": "1",
+  "sha": "2f3b80143d9e3fbd16a9a862483f01392313ee44",
+  "reference": "refs/pull/202/merge",
+  "target": "pr/202",
+  "reference_time": "2026-12-17T20:39:50Z",
+  "created_at": "2026-12-17T20:37:40Z",
+  "completed_at": "2026-12-17T20:39:50Z",
+  "head_sha": "f8131818430deca3f0f5d0801723aeb3290d3495"
+}

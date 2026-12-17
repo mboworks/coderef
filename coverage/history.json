@@ -1,11 +1,41 @@
 [
   {
+    "run_id": "50152734799",
+    "run_attempt": "1",
+    "sha": "de823ee475b72abe647052e735da609000cf4f1f",
+    "reference": "refs/heads/main",
+    "target": "main",
+    "reference_time": "2026-12-17T20:43:38Z",
+    "created_at": "2026-12-17T20:40:50Z",
+    "completed_at": "2026-12-17T20:43:38Z",
+    "head_sha": "de823ee475b72abe647052e735da609000cf4f1f",
+    "path": "runs/50152734799/1",
+    "coverage": {
+      "lines": {
+        "covered": 6516,
+        "total": 7860,
+        "percent": 82.90076335877863
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "percent": null
+      },
+      "functions": {
+        "covered": 653,
+        "total": 741,
+        "percent": 88.12415654520917
+      }
+    },
+    "visible": true
+  },
+  {
     "run_id": "50152130020",
     "run_attempt": "1",
     "sha": "2f3b80143d9e3fbd16a9a862483f01392313ee44",
     "reference": "refs/pull/202/merge",
     "target": "pr/202",
-    "reference_time": null,
+    "reference_time": "2026-12-17T20:40:47Z",
     "created_at": "2026-12-17T20:37:40Z",
     "completed_at": "2026-12-17T20:39:50Z",
     "head_sha": "f8131818430deca3f0f5d0801723aeb3290d3495",
@@ -28,7 +58,7 @@
       }
     },
     "pull_request": 202,
-    "pull_state": "open",
+    "pull_state": "closed",
     "visible": true
   },
   {
@@ -60,8 +90,8 @@
       }
     },
     "pull_request": 197,
-    "pull_state": "open",
-    "visible": true
+    "pull_state": "closed",
+    "visible": false
   },
   {
     "run_id": "50137609942",
@@ -92,8 +122,8 @@
       }
     },
     "pull_request": 201,
-    "pull_state": "open",
-    "visible": true
+    "pull_state": "closed",
+    "visible": false
   },
   {
     "run_id": "50137591645",
@@ -124,8 +154,8 @@
       }
     },
     "pull_request": 200,
-    "pull_state": "open",
-    "visible": true
+    "pull_state": "closed",
+    "visible": false
   },
   {
     "run_id": "50137505527",
@@ -156,8 +186,8 @@
       }
     },
     "pull_request": 195,
-    "pull_state": "open",
-    "visible": true
+    "pull_state": "closed",
+    "visible": false
   },
   {
     "run_id": "50137562263",
@@ -188,8 +218,8 @@
       }
     },
     "pull_request": 199,
-    "pull_state": "open",
-    "visible": true
+    "pull_state": "closed",
+    "visible": false
   },
   {
     "run_id": "50137508900",
@@ -220,8 +250,8 @@
       }
     },
     "pull_request": 196,
-    "pull_state": "open",
-    "visible": true
+    "pull_state": "closed",
+    "visible": false
   },
   {
     "run_id": "50137533757",

@@ -70,6 +70,16 @@ class InfrastructureTest(unittest.TestCase):
             return subprocess.run(["bash", "-c", script], cwd=root,
                                   capture_output=True, text=True)
 
+    def test_vscode_types_committed_metadata_matches_engine(self):
+        package = json.loads((ROOT / "extension/package.json").read_text())
+        packages = json.loads((ROOT / "extension/package-lock.json").read_text())["packages"]
+        result = self.vscode_version_check(
+            package["engines"]["vscode"], package["devDependencies"]["@types/vscode"],
+            packages["node_modules/@types/vscode"]["version"],
+            lock_engine=packages[""]["engines"]["vscode"],
+            lock_declared=packages[""]["devDependencies"]["@types/vscode"])
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_vscode_types_supported_api_versions_are_accepted(self):
         for engine, declared, locked in (
             ("^1.146.0", "~1.146.0", "1.146.0"),

@@ -1,5 +1,67 @@
 [
   {
+    "run_id": "51693153604",
+    "run_attempt": "1",
+    "sha": "0924a8f7a4f696eab3cc3afb1f938748d0d018e4",
+    "reference": "refs/heads/main",
+    "target": "main",
+    "reference_time": "2026-12-25T00:22:53Z",
+    "created_at": "2026-12-25T00:21:09Z",
+    "completed_at": "2026-12-25T00:22:53Z",
+    "head_sha": "0924a8f7a4f696eab3cc3afb1f938748d0d018e4",
+    "path": "runs/51693153604/1",
+    "coverage": {
+      "lines": {
+        "covered": 6516,
+        "total": 7860,
+        "percent": 82.90076335877863
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "percent": null
+      },
+      "functions": {
+        "covered": 653,
+        "total": 741,
+        "percent": 88.12415654520917
+      }
+    },
+    "visible": true
+  },
+  {
+    "run_id": "51652231790",
+    "run_attempt": "1",
+    "sha": "f9a9ca7550ca0ef0f990838eb5f10d0ae1f66aba",
+    "reference": "refs/pull/203/merge",
+    "target": "pr/203",
+    "reference_time": "2026-12-25T00:21:06Z",
+    "created_at": "2026-12-24T19:23:33Z",
+    "completed_at": "2026-12-24T19:25:20Z",
+    "head_sha": "bb2145cd70e9934ba663b80ec48ad390e727e96a",
+    "path": "runs/51652231790/1",
+    "coverage": {
+      "lines": {
+        "covered": 6516,
+        "total": 7860,
+        "percent": 82.90076335877863
+      },
+      "branches": {
+        "covered": 0,
+        "total": 0,
+        "percent": null
+      },
+      "functions": {
+        "covered": 653,
+        "total": 741,
+        "percent": 88.12415654520917
+      }
+    },
+    "pull_request": 203,
+    "pull_state": "closed",
+    "visible": true
+  },
+  {
     "run_id": "51652247788",
     "run_attempt": "1",
     "sha": "ef9c4cdde2ac36ef723c80cd4c05e34038a32127",
@@ -60,38 +122,6 @@
       }
     },
     "pull_request": 204,
-    "pull_state": "open",
-    "visible": true
-  },
-  {
-    "run_id": "51652231790",
-    "run_attempt": "1",
-    "sha": "f9a9ca7550ca0ef0f990838eb5f10d0ae1f66aba",
-    "reference": "refs/pull/203/merge",
-    "target": "pr/203",
-    "reference_time": null,
-    "created_at": "2026-12-24T19:23:33Z",
-    "completed_at": "2026-12-24T19:25:20Z",
-    "head_sha": "bb2145cd70e9934ba663b80ec48ad390e727e96a",
-    "path": "runs/51652231790/1",
-    "coverage": {
-      "lines": {
-        "covered": 6516,
-        "total": 7860,
-        "percent": 82.90076335877863
-      },
-      "branches": {
-        "covered": 0,
-        "total": 0,
-        "percent": null
-      },
-      "functions": {
-        "covered": 653,
-        "total": 741,
-        "percent": 88.12415654520917
-      }
-    },
-    "pull_request": 203,
     "pull_state": "open",
     "visible": true
   },

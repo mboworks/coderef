@@ -1,0 +1,11 @@
+{
+  "run_id": "51693153604",
+  "run_attempt": "1",
+  "sha": "0924a8f7a4f696eab3cc3afb1f938748d0d018e4",
+  "reference": "refs/heads/main",
+  "target": "main",
+  "reference_time": "2026-12-25T00:22:53Z",
+  "created_at": "2026-12-25T00:21:09Z",
+  "completed_at": "2026-12-25T00:22:53Z",
+  "head_sha": "0924a8f7a4f696eab3cc3afb1f938748d0d018e4"
+}

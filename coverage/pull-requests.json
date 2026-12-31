@@ -7,9 +7,9 @@
   },
   {
     "number": 208,
-    "state": "open",
-    "merged_at": null,
-    "merge_commit_sha": "62a0bed7c3af70a011b8ed144763ef0ee9880317"
+    "state": "closed",
+    "merged_at": "2026-12-31T20:44:56Z",
+    "merge_commit_sha": "4201095bb4bb437d79867c94e4b2921300a52e1b"
   },
   {
     "number": 207,
